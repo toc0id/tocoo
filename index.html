@@ -8140,11 +8140,15 @@
     reloadBtn.addEventListener('click', () => {
       markSeen();
       modal.style.display = 'none';
-      try {
-        const url = new URL(location.href);
-        url.searchParams.set('v', TOCO_APP_VERSION);
-        history.replaceState(null, '', url.toString());
-      } catch (e) {}
+      if (location.protocol === 'https:' || location.protocol === 'http:') {
+        try {
+          const url = new URL(location.href);
+          url.searchParams.set('v', TOCO_APP_VERSION);
+          location.replace(url.toString());
+        } catch (e) {
+          location.reload();
+        }
+      }
     });
 
     if (!isSeen()) {
