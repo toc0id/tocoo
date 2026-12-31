@@ -2718,21 +2718,50 @@
       </div>
 
       <!-- Full-Screen Semua Kategori Page (sesuai tampilan toco.id) -->
-      <div id="categoryDropdown" class="hidden" style="position:fixed;inset:0;z-index:85;background:#FFFFFF;display:none;flex-direction:column;">
-        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #F3F4F6;background:#FFFFFF;flex-shrink:0;">
-          <button id="closeCategoryPageBtn" type="button" aria-label="Tutup Semua Kategori" style="width:32px;height:32px;border-radius:9999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;color:#111111;cursor:pointer;padding:0;flex-shrink:0;">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-          </button>
-          <h2 style="font-size:17px;font-weight:800;color:#111111;margin:0;line-height:1.2;">Semua Kategori</h2>
-        </div>
-        <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#FFFFFF;">
-          <div style="max-width:720px;margin:0 auto;padding:20px 16px 40px;">
-            <h3 style="font-size:15px;font-weight:800;color:#111111;margin:0 0 18px 0;">Rekomendasi Kategori</h3>
-            <div id="recCatGrid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 10px;margin-bottom:32px;"></div>
-            <h3 style="font-size:15px;font-weight:800;color:#111111;margin:0 0 18px 0;">Semua Kategori</h3>
-            <div id="dropdownCatGrid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 10px;"></div>
+      <div id="categoryDropdown" class="hidden" style="position:fixed;inset:0;z-index:85;background:#FFFFFF;display:none;flex-direction:column;font-family:'Mulish',sans-serif;">
+        <style>
+          .cat-mega-scroll::-webkit-scrollbar{width:6px;height:6px}
+          .cat-mega-scroll::-webkit-scrollbar-track{background:transparent}
+          .cat-mega-scroll::-webkit-scrollbar-thumb{background:#D1D5DB;border-radius:999px}
+          .cat-mega-wrap{flex:1;display:flex;min-height:0;overflow:hidden;background:#FFFFFF;max-width:1360px;width:100%;margin:0 auto;}
+          .cat-mega-left{width:270px;flex-shrink:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 0 32px;border-right:1px solid #F3F4F6;background:#FFFFFF;}
+          .cat-mega-right{flex:1;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 32px 48px;background:#FFFFFF;}
+          .cat-mega-item{position:relative;width:100%;display:flex;align-items:center;text-align:left;border:none;background:transparent;padding:11px 16px 11px 22px;font-size:14.5px;line-height:1.35;color:#111827;font-weight:500;cursor:pointer;font-family:'Mulish',sans-serif;transition:background .12s ease,color .12s ease;}
+          .cat-mega-item:hover{background:#FFFBEB;}
+          .cat-mega-item.is-active{color:#6B5B00;font-weight:800;background:#FFFFFF;}
+          .cat-mega-item.is-active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:10px;height:24px;border-radius:0 999px 999px 0;background:#FFD600;}
+          .cat-mega-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;margin-top:22px;}
+          .cat-mega-group-btn{display:inline-flex;align-items:center;gap:6px;border:none;background:transparent;padding:0;margin:0 0 10px 0;font-size:14.5px;font-weight:800;color:#1F2937;cursor:pointer;font-family:'Mulish',sans-serif;text-align:left;}
+          .cat-mega-sublink{display:block;width:100%;text-align:left;border:none;background:transparent;padding:5px 0;font-size:13.5px;line-height:1.4;color:#6B7280;font-weight:500;cursor:pointer;font-family:'Mulish',sans-serif;transition:color .12s ease;}
+          .cat-mega-sublink:hover{color:#111827;text-decoration:underline;}
+          @media (max-width: 960px){
+            .cat-mega-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;}
+            .cat-mega-left{width:210px;}
+          }
+          @media (max-width: 640px){
+            .cat-mega-left{width:136px;padding:8px 0 28px;}
+            .cat-mega-item{padding:10px 10px 10px 14px;font-size:12.5px;}
+            .cat-mega-item.is-active::before{width:6px;height:20px;}
+            .cat-mega-right{padding:16px 14px 36px;}
+            .cat-mega-grid{grid-template-columns:1fr;gap:22px;}
+          }
+        </style>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #F3F4F6;background:#FFFFFF;flex-shrink:0;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button id="closeCategoryPageBtn" type="button" aria-label="Tutup Semua Kategori" style="width:34px;height:34px;border-radius:9999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;color:#111111;cursor:pointer;padding:0;flex-shrink:0;">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <h2 style="font-size:16px;font-weight:800;color:#111111;margin:0;line-height:1.2;">Semua Kategori</h2>
           </div>
+          <span style="font-size:12px;color:#6B7280;font-weight:600;">Pilih kategori untuk jelajah</span>
         </div>
+        <div class="cat-mega-wrap">
+          <aside id="catMegaSidebar" class="cat-mega-left cat-mega-scroll" aria-label="Daftar Kategori"></aside>
+          <section id="catMegaContent" class="cat-mega-right cat-mega-scroll" aria-label="Subkategori"></section>
+        </div>
+        <!-- Kept hidden for backward compatibility with any existing selector -->
+        <div id="recCatGrid" style="display:none;"></div>
+        <div id="dropdownCatGrid" style="display:none;"></div>
       </div>
     </div>
   </header>
@@ -8154,6 +8183,251 @@
     if (!isSeen()) {
       setTimeout(showPopup, 600);
     }
+  })();
+  </script>
+
+  <script>
+  (() => {
+    const MEGA_CATS = [
+      {
+        name: 'Buku',
+        groups: [
+          { title: 'Keluarga', icon: '📕', bg: '#FCE7F3', items: ['Buku Pendidikan Keluarga', 'Buku Nama-nama Bayi', 'Buku Bimbingan Orang Tua'] },
+          { title: 'Buku Persiapan Ujian', icon: '📗', bg: '#DCFCE7', items: ['Persiapan TPA & Psikotest', 'Persiapan Tes CPNS', 'Persiapan Tes TOEFL & IELTS'] },
+          { title: 'Teknik & Sains', icon: '📘', bg: '#DBEAFE', items: ['Teknik & Informatika', 'Fisika & Matematika', 'Biologi & Kimia'] },
+          { title: 'Ensiklopedia', icon: '📙', bg: '#E0F2FE', items: ['Ensiklopedia Anak', 'Ensiklopedia Umum', 'Ensiklopedia Sejarah'] }
+        ]
+      },
+      {
+        name: 'Jasa',
+        groups: [
+          { title: 'Jasa Rumah', icon: '🧰', bg: '#FEF3C7', items: ['Servis AC & Elektronik', 'Kebersihan Rumah', 'Renovasi & Tukang'] },
+          { title: 'Jasa Digital', icon: '💻', bg: '#DBEAFE', items: ['Desain Grafis', 'Pembuatan Website', 'Video & Editing'] },
+          { title: 'Jasa Event', icon: '🎉', bg: '#FCE7F3', items: ['Fotografi & Videografi', 'Catering & Snack', 'MC & Hiburan'] }
+        ]
+      },
+      {
+        name: 'Kendaraan',
+        groups: [
+          { title: 'Mobil', icon: '🚗', bg: '#DBEAFE', items: ['Mobil Bekas', 'Aksesoris Mobil', 'Velg & Ban Mobil'] },
+          { title: 'Motor', icon: '🏍️', bg: '#FEF3C7', items: ['Motor Bekas', 'Helm & Riding Gear', 'Sparepart Motor'] },
+          { title: 'Sepeda', icon: '🚲', bg: '#DCFCE7', items: ['Sepeda Lipat', 'Sepeda Gunung', 'Aksesoris Sepeda'] }
+        ]
+      },
+      {
+        name: 'Rumah Tangga',
+        groups: [
+          { title: 'Kebersihan', icon: '🧹', bg: '#DCFCE7', items: ['Alat Pel & Sapu', 'Pengharum Ruangan', 'Deterjen & Pewangi'] },
+          { title: 'Penyimpanan', icon: '🧺', bg: '#FEF3C7', items: ['Rak Serbaguna', 'Kotak Penyimpanan', 'Hanger & Lemari'] },
+          { title: 'Kamar Tidur', icon: '🛏️', bg: '#E0E7FF', items: ['Sprei & Bedcover', 'Bantal & Guling', 'Selimut'] }
+        ]
+      },
+      {
+        name: 'Produk Dewasa',
+        groups: [
+          { title: 'Perawatan Pribadi', icon: '🧴', bg: '#F3E8FF', items: ['Kesehatan Pribadi', 'Suplemen Dewasa', 'Produk Kebersihan'] }
+        ]
+      },
+      {
+        name: 'Film & Musik',
+        groups: [
+          { title: 'Alat Musik', icon: '🎸', bg: '#FEF3C7', items: ['Gitar & Bass', 'Keyboard & Piano', 'Aksesoris Musik'] },
+          { title: 'Koleksi & Media', icon: '💿', bg: '#E0F2FE', items: ['Vinyl & CD', 'Poster Film', 'Merchandise Musik'] }
+        ]
+      },
+      {
+        name: 'Perlengkapan Pesta & Craft',
+        groups: [
+          { title: 'Dekorasi Pesta', icon: '🎈', bg: '#FCE7F3', items: ['Balon & Banner', 'Peralatan Ulang Tahun', 'Souvenir'] },
+          { title: 'Kerajinan Tangan', icon: '✂️', bg: '#FEF3C7', items: ['Benang & Rajut', 'Alat Lukis', 'Kertas Craft'] }
+        ]
+      },
+      {
+        name: 'Fashion Pria',
+        groups: [
+          { title: 'Pakaian Pria', icon: '👕', bg: '#DBEAFE', items: ['Kaos & Polo', 'Kemeja Pria', 'Jaket & Hoodie', 'Celana Chino & Jeans'] },
+          { title: 'Sepatu & Tas', icon: '👟', bg: '#F3F4F6', items: ['Sneakers Pria', 'Sepatu Formal', 'Tas Ransel & Selempang'] },
+          { title: 'Aksesoris', icon: '⌚', bg: '#FEF3C7', items: ['Jam Tangan Pria', 'Dompet & Ikat Pinggang', 'Kacamata'] }
+        ]
+      },
+      {
+        name: 'Gaming',
+        groups: [
+          { title: 'Konsol Game', icon: '🎮', bg: '#E0E7FF', items: ['PlayStation', 'Nintendo Switch', 'Xbox'] },
+          { title: 'Aksesoris Gaming', icon: '🎧', bg: '#FCE7F3', items: ['Headset Gaming', 'Keyboard & Mouse Gaming', 'Controller & Kursi'] }
+        ]
+      },
+      {
+        name: 'Kesehatan',
+        groups: [
+          { title: 'Vitamin & Suplemen', icon: '💊', bg: '#DCFCE7', items: ['Multivitamin', 'Vitamin C & D', 'Suplemen Herbal'] },
+          { title: 'Alat Kesehatan', icon: '🩺', bg: '#DBEAFE', items: ['Masker Medis', 'Tensimeter & Termometer', 'P3K & Antiseptik'] }
+        ]
+      },
+      {
+        name: 'Kecantikan',
+        groups: [
+          { title: 'Skincare', icon: '✨', bg: '#FCE7F3', items: ['Facial Wash', 'Serum & Essence', 'Moisturizer & Sunscreen'] },
+          { title: 'Makeup', icon: '💄', bg: '#FFE4E6', items: ['Lipstik & Lip Tint', 'Foundation & Cushion', 'Eyeshadow & Mascara'] }
+        ]
+      },
+      {
+        name: 'Fashion Wanita',
+        groups: [
+          { title: 'Pakaian Wanita', icon: '👗', bg: '#FFE4E6', items: ['Dress & Blouse', 'Rok & Celana', 'Outerwear & Cardigan'] },
+          { title: 'Tas & Sepatu', icon: '👜', bg: '#FEF3C7', items: ['Tas Bahu & Tote Bag', 'Heels & Flatshoes', 'Sneakers Wanita'] }
+        ]
+      },
+      {
+        name: 'Elektronik',
+        groups: [
+          { title: 'Rumah & Dapur', icon: '📺', bg: '#E0F2FE', items: ['TV & Smart Display', 'Kulkas & Mesin Cuci', 'Blender & Rice Cooker'] },
+          { title: 'Audio & Wearable', icon: '⌚', bg: '#DCFCE7', items: ['Smartwatch', 'Speaker Bluetooth', 'TWS & Earphone'] }
+        ]
+      },
+      {
+        name: 'Handphone & Tablet',
+        groups: [
+          { title: 'Perangkat', icon: '📱', bg: '#DBEAFE', items: ['Smartphone Android', 'iPhone', 'Tablet & iPad'] },
+          { title: 'Aksesoris HP', icon: '🔌', bg: '#FEF3C7', items: ['Charger & Kabel', 'Powerbank', 'Casing & Tempered Glass'] }
+        ]
+      },
+      {
+        name: 'Komputer & Laptop',
+        groups: [
+          { title: 'Laptop & PC', icon: '💻', bg: '#E0E7FF', items: ['Laptop Kerja', 'Laptop Gaming', 'Monitor & Mini PC'] },
+          { title: 'Komponen', icon: '🖥️', bg: '#F3F4F6', items: ['SSD & RAM', 'Mouse & Keyboard', 'Printer & Tinta'] }
+        ]
+      },
+      {
+        name: 'Makanan & Minuman',
+        groups: [
+          { title: 'Bahan Makanan', icon: '🛒', bg: '#FEF3C7', items: ['Minyak Goreng & Beras', 'Bumbu & Saus', 'Mie Instan & Pasta'] },
+          { title: 'Minuman & Snack', icon: '🥤', bg: '#FCE7F3', items: ['Susu & Kopi', 'Teh & Minuman Ringan', 'Biskuit & Cokelat'] }
+        ]
+      },
+      {
+        name: 'Olahraga',
+        groups: [
+          { title: 'Fitness & Lari', icon: '🏃', bg: '#DCFCE7', items: ['Sepatu Lari', 'Matras Yoga', 'Dumbbell & Alat Gym'] },
+          { title: 'Outdoor', icon: '⛺', bg: '#E0F2FE', items: ['Tenda & Camping', 'Ransel Hiking', 'Botol Minum'] }
+        ]
+      },
+      {
+        name: 'Ibu & Bayi',
+        groups: [
+          { title: 'Perlengkapan Bayi', icon: '🍼', bg: '#FCE7F3', items: ['Popok & Tisu Basah', 'Stroller & Gendongan', 'Susu Formula'] }
+        ]
+      },
+      {
+        name: 'Perawatan Hewan',
+        groups: [
+          { title: 'Kucing & Anjing', icon: '🐾', bg: '#FEF3C7', items: ['Makanan Kucing', 'Makanan Anjing', 'Pasir & Kandang'] }
+        ]
+      },
+      {
+        name: 'Property',
+        groups: [
+          { title: 'Hunian', icon: '🏠', bg: '#FEF3C7', items: ['Rumah Dijual', 'Apartemen Disewa', 'Tanah & Ruko'] }
+        ]
+      }
+    ];
+
+    let activeMegaName = MEGA_CATS[0].name;
+    const collapsedGroups = new Set();
+
+    function renderMegaMenu() {
+      const side = document.getElementById('catMegaSidebar');
+      const content = document.getElementById('catMegaContent');
+      if (!side || !content) return;
+
+      side.innerHTML = MEGA_CATS.map(c => {
+        const act = c.name === activeMegaName;
+        return `<button type="button" class="cat-mega-item${act ? ' is-active' : ''}" data-mega-cat="${c.name}">${c.name}</button>`;
+      }).join('');
+
+      const cat = MEGA_CATS.find(c => c.name === activeMegaName) || MEGA_CATS[0];
+      const groupsHtml = cat.groups.map(g => {
+        const key = `${cat.name}::${g.title}`;
+        const isClosed = collapsedGroups.has(key);
+        const chevron = isClosed
+          ? '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>'
+          : '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>';
+        const itemsHtml = isClosed ? '' : g.items.map(it =>
+          `<button type="button" class="cat-mega-sublink" data-mega-sub="${it}" data-mega-parent="${cat.name}">${it}</button>`
+        ).join('');
+        return `
+          <div>
+            <div style="width:46px;height:46px;border-radius:10px;background:${g.bg};display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:10px;">${g.icon}</div>
+            <button type="button" class="cat-mega-group-btn" data-mega-toggle="${key}">
+              <span>${g.title}</span>${chevron}
+            </button>
+            <div>${itemsHtml}</div>
+          </div>`;
+      }).join('');
+
+      content.innerHTML = `
+        <button type="button" data-mega-filter="${cat.name}" style="display:inline-flex;align-items:center;gap:8px;border:none;background:transparent;padding:0;margin:0;cursor:pointer;font-family:'Mulish',sans-serif;font-size:22px;font-weight:800;color:#4B5563;">
+          <span>${cat.name}</span>
+          <svg width="20" height="20" fill="none" stroke="#9CA3AF" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="cat-mega-grid">${groupsHtml}</div>
+      `;
+    }
+
+    document.addEventListener('click', e => {
+      const sideBtn = e.target.closest('[data-mega-cat]');
+      if (sideBtn) {
+        activeMegaName = sideBtn.getAttribute('data-mega-cat');
+        renderMegaMenu();
+        return;
+      }
+      const toggleBtn = e.target.closest('[data-mega-toggle]');
+      if (toggleBtn) {
+        const key = toggleBtn.getAttribute('data-mega-toggle');
+        if (collapsedGroups.has(key)) collapsedGroups.delete(key);
+        else collapsedGroups.add(key);
+        renderMegaMenu();
+        return;
+      }
+      const filterBtn = e.target.closest('[data-mega-filter]');
+      if (filterBtn) {
+        const name = filterBtn.getAttribute('data-mega-filter');
+        if (typeof applyCat === 'function') applyCat(name);
+        return;
+      }
+      const subBtn = e.target.closest('[data-mega-sub]');
+      if (subBtn) {
+        const sub = subBtn.getAttribute('data-mega-sub');
+        const parent = subBtn.getAttribute('data-mega-parent');
+        if (typeof closeAll === 'function') closeAll();
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+          searchInput.value = sub;
+          searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+        } else if (typeof applyCat === 'function') {
+          applyCat(parent);
+        }
+        const catSec = document.getElementById('catalogSection');
+        if (catSec) catSec.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // Desktop hover switching for snappier feel
+    document.addEventListener('mouseover', e => {
+      if (window.innerWidth < 768) return;
+      const sideBtn = e.target.closest('#catMegaSidebar [data-mega-cat]');
+      if (sideBtn) {
+        const next = sideBtn.getAttribute('data-mega-cat');
+        if (next && next !== activeMegaName) {
+          activeMegaName = next;
+          renderMegaMenu();
+        }
+      }
+    });
+
+    renderMegaMenu();
+    window.renderTocoMegaCategories = renderMegaMenu;
   })();
   </script>
 </body>
