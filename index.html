@@ -4486,7 +4486,7 @@
         grid.innerHTML = items.map(p => productCardHtml(p, false)).join('');
       }
 
-      const mallItems = PRODUCTS.filter(p => p.mall);
+      const mallItems = PRODUCTS.filter(p => p.mall).reverse();
       mallRow.innerHTML = mallItems.length
         ? mallItems.map(p => productCardHtml(p, true)).join('')
         : '<div class="text-xs text-neutral-400 py-4 px-1">Belum ada produk Toco Mall.</div>';
