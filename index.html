@@ -2623,6 +2623,38 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <style id="tocoStoreSwapStyle">
+    .toco-store-swap {
+      position: relative;
+      display: block;
+      height: 16px;
+      line-height: 16px;
+      overflow: hidden;
+      flex: 1;
+      min-width: 0;
+    }
+    .toco-store-swap-track {
+      display: flex;
+      flex-direction: column;
+      transform: translateY(0);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .toco-store-swap-line {
+      height: 16px;
+      line-height: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+    article:hover .toco-store-swap-track,
+    button:hover .toco-store-swap-track,
+    .toco-store-swap:hover .toco-store-swap-track,
+    .toco-store-swap:focus-within .toco-store-swap-track {
+      transform: translateY(-16px);
+    }
+  </style>
 </head>
 <body class="bg-white min-h-screen flex flex-col">
 
@@ -4396,7 +4428,12 @@
             </div>
             <div class="mt-1.5 flex items-center gap-1.5 text-[11.5px] text-[#7A6B52] leading-tight">
               <img src="data:image/png;base64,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" alt="Verified" style="width:16px;height:16px;object-fit:contain;flex-shrink:0;display:block;" />
-              <span class="truncate">${storeLabel}</span>
+              <span class="toco-store-swap">
+                <span class="toco-store-swap-track">
+                  <span class="toco-store-swap-line">${storeLabel}</span>
+                  <span class="toco-store-swap-line">${(p.loc || '').trim() || 'Indonesia'}</span>
+                </span>
+              </span>
             </div>
           </button>
         </article>`;
@@ -6333,7 +6370,8 @@
             <div>
               <label for="adminStoreInput" class="block text-[12px] font-bold text-neutral-700 mb-1">Nama Toko <span class="text-rose-500">*</span></label>
               <input id="adminStoreInput" type="text" placeholder="Contoh: Hypermart Online Store" class="w-full px-3 py-2.5 rounded-xl border border-neutral-300 text-[13px] focus:outline-none focus:ring-2 focus:ring-primary-60" />
-              <input id="adminLocInput" type="hidden" value="Indonesia" />
+              <label for="adminLocInput" class="block text-[11px] font-bold text-neutral-600 mt-2 mb-1">Lokasi (muncul saat di-hover)</label>
+              <input id="adminLocInput" type="text" value="Kota Semarang" placeholder="Contoh: Kabupaten Sidoarjo" class="w-full px-3 py-2 rounded-xl border border-neutral-300 text-[12.5px] focus:outline-none focus:ring-2 focus:ring-primary-60" />
             </div>
           </div>
 
