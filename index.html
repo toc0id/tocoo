@@ -8650,5 +8650,83 @@
     document.addEventListener('click', () => setTimeout(injectPdpAdminEditBtn, 150));
   })();
   </script>
+
+  <script>
+  (() => {
+    const orderUnsubs = new Map();
+    let syncTimer = null;
+
+    function getDb() {
+      try {
+        if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && firebase.firestore) {
+          return firebase.firestore();
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function applyCloudStatusToLocal(orderId, data) {
+      if (!data || !Array.isArray(transactions)) return false;
+      const lt = transactions.find(t => String(t.id) === String(orderId));
+      if (!lt) return false;
+      const nextStatus = data.status || lt.status;
+      if (lt.status !== nextStatus) {
+        lt.status = nextStatus;
+        try { localStorage.setItem('toco_transactions', JSON.stringify(transactions)); } catch (e) {}
+        if (typeof renderTransactions === 'function') renderTransactions();
+        if (typeof showToast === 'function' && nextStatus.includes('Dikonfirmasi')) {
+          showToast(`Pesanan #${orderId} sudah dikonfirmasi ✅`);
+        }
+        return true;
+      }
+      return false;
+    }
+
+    async function syncBuyerOrdersNow() {
+      const db = getDb();
+      if (!db || !Array.isArray(transactions) || transactions.length === 0) return;
+
+      for (const tx of transactions) {
+        const id = String(tx.id || '').trim();
+        if (!id) continue;
+
+        // 1. Live snapshot listener per order (real-time update tanpa refresh)
+        if (!orderUnsubs.has(id)) {
+          try {
+            const unsub = db.collection('orders').doc(id).onSnapshot(
+              doc => {
+                if (doc && doc.exists) applyCloudStatusToLocal(id, doc.data());
+              },
+              () => { orderUnsubs.delete(id); }
+            );
+            orderUnsubs.set(id, unsub);
+          } catch (e) {}
+        }
+
+        // 2. Fallback direct fetch
+        try {
+          const doc = await db.collection('orders').doc(id).get();
+          if (doc && doc.exists) applyCloudStatusToLocal(id, doc.data());
+        } catch (e) {}
+      }
+    }
+
+    window.tocoSyncBuyerOrdersNow = syncBuyerOrdersNow;
+
+    // Hook into renderTransactions without recursion
+    if (typeof renderTransactions === 'function') {
+      const prevRenderTx = renderTransactions;
+      renderTransactions = function () {
+        prevRenderTx();
+        if (syncTimer) clearTimeout(syncTimer);
+        syncTimer = setTimeout(syncBuyerOrdersNow, 250);
+      };
+    }
+
+    // Also run shortly after page load so Firestore status syncs even before opening Daftar Transaksi
+    setTimeout(syncBuyerOrdersNow, 1800);
+    setTimeout(syncBuyerOrdersNow, 4500);
+  })();
+  </script>
 </body>
 </html>
