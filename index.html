@@ -4460,6 +4460,8 @@
         items = items.filter(p => p.category === state.activeCategory);
         title.innerHTML = `Kategori <span class="text-secondary-60">${state.activeCategory}</span>`;
       } else {
+        // Produk yang sudah masuk Toco Mall tidak diduplikasi di "Dipilih Khusus Untukmu"
+        items = items.filter(p => !p.mall);
         title.innerHTML = `<span class="font-medium">Dipilih Khusus</span> <span class="font-extrabold">Untukmu</span>`;
       }
 
