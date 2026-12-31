@@ -7458,7 +7458,7 @@
               <span class="font-extrabold text-[#DC2626]">${esc(o.total || '')}</span>
             </div>
             <div class="flex flex-wrap gap-1.5 pt-1">
-              <button type="button" data-ord-confirm="${esc(o.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">Konfirmasi Lunas</button>
+              <button type="button" data-ord-confirm="${esc(o.id)}" style="background:#059669;color:#FFFFFF;border:none;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer;">Konfirmasi Pesanan</button>
               <button type="button" data-ord-cancel="${esc(o.id)}" class="px-2.5 py-1 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold transition">Batalkan</button>
               <button type="button" data-ord-del="${esc(o.id)}" class="px-2.5 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition">Hapus</button>
             </div>
@@ -7503,9 +7503,29 @@
             }
           }
           await window.tocoUpdateOrderStatusCloud(id, nextStatus);
+          if (confBtn && db && co && (co.buyerUid || co.userId)) {
+            const targetUid = String(co.buyerUid || co.userId);
+            const itemName = co.title || co.productTitle || 'pesananmu';
+            const msgText = `✅ Pesanan #${id} (${itemName}) sudah dikonfirmasi & sedang diproses penjual. Terima kasih sudah belanja di Toco!`;
+            try {
+              await db.collection('chats').doc(targetUid).set({
+                userId: targetUid,
+                userName: co.buyerName || co.name || 'Pembeli',
+                lastMessage: msgText,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                unreadAdmin: false
+              }, { merge: true });
+              await db.collection('chats').doc(targetUid).collection('messages').add({
+                from: 'admin',
+                text: msgText,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+              });
+            } catch (chatErr) {}
+          }
           renderAdminOrders();
           if (typeof renderTransactions === 'function') renderTransactions();
-          notify(`Pesanan #${id}: ${nextStatus}`);
+          notify(confBtn ? `Pesanan #${id} dikonfirmasi ke pembeli ✅` : `Pesanan #${id}: ${nextStatus}`);
           return;
         }
         if (delBtn) {
